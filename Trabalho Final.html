@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 Skins - Loja Oficial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #121212;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 1.5rem 0;
+            text-align: center;
+            border-bottom: 2px solid #ff5722;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #ff5722;
+            text-shadow: 0 0 10px rgba(255, 87, 34, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+        }
+        
+        nav {
+            background-color: #1e1e1e;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: #ff5722;
+            color: #121212;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #ff5722;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: #ff5722;
+            margin: 10px auto;
+        }
+        
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .weapon-card {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .weapon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .weapon-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid #ff5722;
+        }
+        
+        .weapon-info {
+            padding: 1.5rem;
+        }
+        
+        .weapon-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #ff5722;
+        }
+        
+        .weapon-price {
+            font-size: 1.2rem;
+            color: #4caf50;
+            margin-bottom: 1rem;
+        }
+        
+        .buy-btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .buy-btn:hover {
+            background-color: #e64a19;
+        }
+        
+        .featured {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .featured h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ff5722;
+        }
+        
+        .featured p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #b0b0b0;
+        }
+        
+        .featured-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: #ff5722;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .featured-btn:hover {
+            background-color: #e64a19;
+        }
+        
+        footer {
+            background-color: #1a1a2e;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 2px solid #ff5722;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #ff5722;
+        }
+        
+        .copyright {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .weapons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#ff5722" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="#ff5722" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="#ff5722" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1>CS2 SKINS</h1>
+        </div>
+        <p class="subtitle">As melhores skins de Counter-Strike 2 em um só lugar</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#rifles">Rifles</a></li>
+            <li><a href="#pistols">Pistolas</a></li>
+            <li><a href="#smgs">Submetralhadoras</a></li>
+            <li><a href="#knives">Facas</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="rifles">
+            <h2 class="section-title">Rifles</h2>
+            <div class="weapons-grid">
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="AK-47" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">AK-47 | Linhas Vermelhas</h3>
+                        <p class="weapon-price">38,24€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/AK-47%20%7C%20Redline%20(Field-Tested)" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+                
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="M4A4" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">M4A4 | Howl</h3>
+                        <p class="weapon-price">$2,159.07</p>
+                        <a href="https://steamcommunity.com/market/listings/730/M4A4%20%7C%20Howl%20%28Minimal%20Wear%29" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+                
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="AWP" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">AWP | Sabedoria do Dragão</h3>
+                        <p class="weapon-price"> $2,407.26</p>
+                        <a href="https://steamcommunity.com/market/listings/730/AWP%20%7C%20Dragon%20Lore%20%28Factory%20New%29" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="pistols">
+            <h2 class="section-title">Pistolas</h2>
+            <div class="weapons-grid">
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="Desert Eagle" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">Desert Eagle | Chamas</h3>
+                        <p class="weapon-price">942,24€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/Desert%20Eagle%20%7C%20Blaze%20(Factory%20New)" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+                
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="Glock-18" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">Glock-18 | Degradê</h3>
+                        <p class="weapon-price">1 719,90€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/Glock-18%20%7C%20Fade%20%28Factory%20New%29" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+                
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxIHBhMREhMWFRUWGBIYFxgYGBIYHRYdGiEYFxcWFRkYIigiGRolGxcYITEhMSorLjIxGCAzRDMsNygtLisBCgoKDg0OGxAQGysmICYtLS4yNS8wLys1MC8uLy8tLzIvLTItLi0vLSsvLS0tLy0tMjU1LTUtLTUtNS8tLzctLf/AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAgIDAQAAAAAAAAAAAAAABgcEBQECCAP/xAA+EAABBAAEAwUGAwUHBQAAAAABAAIDEQQFEiEGMUEHIlFhcRMUMoGhsSNCkVJicrLBFRZEosLR8DRDgoOS/8QAGQEBAAMBAQAAAAAAAAAAAAAAAAECAwQF/8QAJhEBAQACAQQBAwUBAAAAAAAAAAECEQMEEiExQRNRcTJhkbHwIv/aAAwDAQACEQMRAD8AvFERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBFh5tmTMqwLpZDsOg5knkB5qLwdokLpNL4ZGkixRY6/HqD9FFyk9r4ceWd1jN1NEUai44wjzuXt9WE/y2suLivBS/4hg/itv8wCrOTG/LTLpebH3hf4rdIsGDOMPiPgnid6PYf6rMa8O5EFXY2WOyIiIEREBERAREQEREBERAREQEREBERAREQEREBERBXPa3mnukbGncMa6QgdSe60ff9VXLsZ77BBI0fE9oo9PiDh9Cpj2v4Z2Jxrmi79nGRQu6JsBQj2YyvC4WM8wXONnwDnG/m+llyfprq6Sb5sJ+8/tJmZe5+H1vIjaapziB8wOZ670QF0hyTCulJkxrOtNY5g5dHFxvc/urDj4hnhxZkikjJduQ9sZryHUAcgNxsu+I4hkxQuXC4eTnyYd/1auKTt9eXo9V1XPy5XG6x18fLd4fgyLGi4Jmyk/F+Iw6fVrdN/qtZneU4jJcOS2qbZcY9QIrm7YnbxIJrrWy1Wa5xFgpWD3draaLMR9m5jjTnaXDYkHbcdOYWfFn7cQYzLIacRpxLLYSRVMxbQe8N+dX/ELC0m/bkvNy4TV15n2nz++tsDCcUz4ZpqbEX0/GkIH/AI3RWfDx5j8Of+oc4DfdjXeA3tu25A+a0PEWC/s3MX1GSxziGCydN7hm3kdvEV5rY5HgnYTBvEjTc7JA5tgENaNt999dHrWgDnda9+pvZlccpJJLf41+fSVZPxzmWNZqa2F7QQHOe3Q0X01agCfIWfJbhvHWJY6jFh5D4Mkewn0ErRq+VqHY2Z8UOgjQymtbWoBjSQKFfa7PmVjthEDz7GcOMbDIY3hzHENq9AcSRW/UHblSp9fO+onPpuLDXdlN37eZ/P8Aawct7Q/fsQ6P3SQOaLcNcfd3A316a3cBXPdZ0vH2FwzgJWyx3dEta4GtjRYSDRUAzDNjneDEYJvbUQyP2jh+RpcS2xuQBR3PitM68Hg5PatLI3Nd7NsnxveRTHNbsRR3LqAr1WmHP3Ofk4Lx3WS2ndoOXhoPtnG/CObb1tq2uC4hwmOjBjnjNi6Lg0/NrqIVGZRgxicrxDnNOqozEaNkj2hdXiCGV13IW/8AZPyPJGxghr3d6Um7DtvwwB8QaOt1eo8lPJzzCeU8XTfVy7cVyxzNk+FwPoQV3VB4bHyR94+0cwUdR1EHw7rr2+SzM/zSbiHAwRNl0GJs0jnCR9OYNA1eJq6rvHvKceaW6W5ejywndLLP2+PyvBFUfAfEQ4Zwk7cVI+a3MNseJQwDum7dYFkcrCl8HaPl0vOVzf4o5P6ArWZSuW4VLUWtdn+FY0F0zG3sNZ0b8671b+Sy48ZHKy2vaRtuHAjflum4rp90TmikEREBERAREQEREEQ46yKTMCyWJupzQWuaOdcwR40b/VU9xLw/j8Vii73OfSBpb+G/lzc41yJ5V4L0gircdteLk7LvTyTNlOKw3xQTt9Y5R/RYbsS7DO3Lmnztv3XsJdHwtkG7QfUAqv046L1l+zx7JjC9vxX81zhMWWSut1hwog/Q/Lf5Er1pNkeFn+PDwu9Y4z/Ra7EcD5ZifiwWHP8A62j7JOPTPPqO/wBx51wfEmIwkIYNEjWimki6H7JqrHkVi5hnk2OcfaPABq2gAX071Wa2C9CT9l2UTnfBtH8Mk7fo14CwJOx3KX8opW+k0v8AUlJxze2VyVNl3GjsDlhbpdqOgcwWaWg0dR33J5eSjhzwnNPbVuC00eoADaPqB9VdmI7D8vkHdmxDPR0Z+7VrpuwaA/BjZR/FHG77EKZjEdyAs4gZAY5GUQCb8S13NkngR9a8lI8TluEx7/eGvLgbc4NPeefAtrvE72dTfutgewt8VhuMY4Ho6Ij0Ozj5rDm7EcWxv4c8B9XTN/0lZXiu94r/AFNzVcYjiGPBQsJf+IAQI43A6RWkB7m7ABtCh4NG1EnSZhxIMUwM0CyTTtR28yDtQO/Jc4rsqzbDYkMbAx4d+ZsoLfUl2kj9F8MZ2X5wOeGBHgySKvvupnDPlac+cmsbr8O7uJvd3xubqdWst7xbTS4206a1A1ZadgT5kLHxmbx/3hgdGSI3XrZdAiSgWE720kfoB1ta/E8E5jl8BM+GljjFEuOgtaSQLsO68lk4TAxjFNfIA9rCCWk0CBsGg+tfopvHNIwzvdv7pXhsDFgBVOidKHsGq5AwvtveIbVkWaNtIPOxtzlXDrsPM0yFvtI363bhzQB8N15jUfHYeNbHJeKIcDifYTsZK0bsdbL00DTt+g6eikWZZhhZsuBwjI3ucSSJJQzRy7zmSmnHz3ArkdguK8ucmvl0XHGZbn6UAdPiJc6aC+rIaJPy6eQcSfynnz5kqSY7i7Cx5S7CCIvOghrwGU93V7iee/PbcEjqo5jMwEeXv77XT62udJG4mrJOnVsCBWmhbeXXUTj5diW5kfZTd4d4td3WlnUgUKIuttufMAkHokutqS93vfa2eQ5ydIjM8kRLgGtZI5ukV4yOo70A29qvyMpZmBl1NjzWcEU4+0bEdI3triDbduqg/uYws7mu0SNaGv1ANdsbIdt8Q7pseRWwZhg9zdO8bb/Ca3WK3cHWTbSNVaiDsBercKJy6ur4a59Pv/vi8z+vylMnFOJwGXhxmc9tN0v0gh/7zXltEk6hXlVdVn5JxVisyy90jJI3GN1PY9jQ4j9oNY7YdLv5BV/nuZvxDAwvLqALwHdzum2imiqFA2bN+Fb5TcvdmGG9th3RR+zNEsfZ5A2HMvbeqPgbVscrZ4rLPi+nNZzz/va38gzn+1sA19tDvzNG+n6rnHYqRjCRIxnhbbIH681X3CLsRiMgLo9RLXvFjbkSSa81xicXiZZtDtWrwr0HgtLlXP2xaGXYkYvBNfYNjcjxGx+qyVA+AsdJHm8uFefyGSvAgtafo4KeLWXcUoiIpQIiICIiAiIgIiICIiAiIgIiII52iO0cG4n0Z/M1UjFhhh8I4uNa+7qPTXtfjQFfVejMTh2YqEskY17Tza4BwPXcHYrV4jhTA4htOwsJHhoaPsos2vjlI83zYOPBVbI5HncgPNsHTvCxZu6B2oeix5pQ9lNw5YbJLmzvJPgBZGkD6/Rei5eAMsk/wrB6F7fsViTdmWWS/wDZcPSWYf6lXtT3YqEiwrXR0YsRqdR7sgA5bU3fUTd3/usWG4yd52kggCiSbraqsq8eJuzyKDJJHYWSVj2NsAuDtTWD4LI1AUPHoLtVNw7ks+e8URYUSNYyTVchGogNBcQ0WLd3U1VpZYxMvfLHE6RsrwbY0h0bSadqsuBr9mvmt3gJcVlLmPhxcUheHDR7M3V8hvsTQoWDe1FWRjuyxuIjIbiSyzqIEbac7fvP3snfxodAFVmU5NiMfxTNge7HiItbmNOweWEWGusaTRsHrR3CrcN3acc9Y2b9srN5Zc0xkbR7vdOGpgkYCXaSC8C7N7X5rEbgsRgw5xEZNbaJi0jcjk5oN2OS5kzrFZTjnB7AyVmxeWBzw5vInVdHl3h4Cl8zJi8zwDQcQDHr0nulpOxeTW5PM2qzcvks8blSOCXMsdkftoYpIsLAHN/Cmj5t+J7hbS7fcn1Kxv75ZhJHoOoVY9ppjLqFmib57fRbXhTH4rIckxWGMZnM2oRSAxCM2NPtHucQQKru106bqHPxD2RuwzJH/GC4h/xabFNsGtifsp0pv7pz2cyTxcfBszZQ90UhJkYWEtIaWkXsb0jkeh8CrmVcZdmLuIeL8HNBFIY4I3NkleCL1CjeoAmqHTcuKsdaYelMhERWQIiICIiAiIgIiICIiAiIgIiICIiAiIg4c0OaQeRVFex/u1xlC7kIcRpJ/ccS2/8A5cr2VWdqfD8s+OMsUT5GyMAcWNc7S4bbhu4Fad/VRWnHZvytNVkMrZie2X2zB3mAl5HgI2tP+ZwC2zOMmSZHHqdNBMGt13hpXHVW9WKO/W1qsh4ry/IY5HH3h8shJe98Y1OO5oUaAs+KGM1tg9ruXxyZ/A4N7z43ayPBpABPnvXyUbhy8YrIpIoi32kckkgYSGlzCwB5aTsS0sBrwtZvFGYYjM5PfZInMjf3Y7BAoXQ33PU35lavhaTVm0N2bkDTQ567aavycs89tccJ2621sMsk+IYxzSD42DdXe45j5lZfBWRDNeMYopvgJe5wutQaCdPjuR+lrF4cg0YyRhNaI5nbHnTdwPk1bnh/GHC5vHNrshzSO80kgW4trnytVlmKuUud2vjC4ZmEgDI2tY1uwa0AAegC+q6xvEjARuCAR812W7AREQEREBERAREQEREBERAREQEREBERAREQEREBcUuUQQLtewxlyONwvuvo1dd4UCdwOY8Dz6bqA8Nx6M9Y0DmzEBvQ6jFIG0a2Oqt1bPH2G954Yk2HdLHb10I8Qf6eqpbFNqUV/wA+qpm6OGblYWHacJK4/C4CSM2K06gWmxVjYlYmHccNMHACxfUdQR09VuMXqzGAz3bmhsco5k0O5MfUd0+bb6rUOh1ggGz0FFUmqjzj4egez/GnMODsK8myGaCfOMmM/wAqkKiHZhh3YLhswPI1xyP1tBvQX1JoPnThY6XSl61l3GNERFKBERAREQEREBERAREQEREBERAREQEREBERAREQYecQe85VKz9pjx18D4EfdULjm06/P/nRehXDUKVEZ9hTh8ZIyvhe8dOhI6V4eCz5HX0vncaKDHvyrNBKyjsQWuFtcDYLXDqD/ssx3Esz2ANbG2qotabFbBwBJGrry5gLW5kKlBXTDU6Tny+nJc+d8bdvHxTLLVWp2LSk4XFNP7cbt/FwIJ/yhWUqy7HyPecTR/LF93qzV0cOXdhK4et4/p82WP8AvQiItHKIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiDh3Lbmq1zXgnG4rGPfcLg9znbOcDbiSeY5b+astFFxl9r4cmWHmKTzXs6zCd40RxmhzMgaPlsSVxguzfM4oNBbhQP3pHO8edN81dqKl4sbNWNZ1fLjd43SG8AcL4jh98jp3Rkva0VGXGiCb+IDbl9VMkRWxxmM1GfLy5cmXdl7ERFZmIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIg//2Q==" alt="USP-S" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">USP-S | Vítima Confirmada</h3>
+                        <p class="weapon-price">67,50€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/USP-S%20%7C%20Kill%20Confirmed%20(Field-Tested)" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="featured">
+            <h2>Destaque da Semana</h2>
+            <p>Confira nossa seleção especial de skins raras e com desconto limitado. Oferta válida apenas até o final da semana!</p>
+            <a href="#knives" class="featured-btn">Ver Ofertas</a>
+        </section>
+        
+        <section id="smgs">
+            <h2 class="section-title">Submetralhadoras</h2>
+            <div class="weapons-grid">
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="MP9" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">MP9 | Escavadeira</h3>
+                        <p class="weapon-price">432,75€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/MP9%20%7C%20Bulldozer%20(Factory%20New)" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+                
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="MAC-10" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">MAC-10 | Piloto Neon</h3>
+                        <p class="weapon-price">62,10€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/MAC-10%20%7C%20Neon%20Rider%20(Minimal%20Wear)" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+                
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="UMP-45" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">UMP-45 | Chamas</h3>
+                        <p class="weapon-price">28,69€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/UMP-45%20%7C%20Blaze%20(Factory%20New)" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="knives">
+            <h2 class="section-title">Facas</h2>
+            <div class="weapons-grid">
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="Karambit" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">Karambit (★ StatTrak™) | Mármore Desbotado</h3>
+                        <p class="weapon-price">1 530€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/%E2%98%85%20StatTrak%E2%84%A2%20Karambit%20%7C%20Marble%20Fade%20%28Factory%20New%29" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+                
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="Butterfly Knife" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">Canivete Borboleta (★) | Dente de Tigre</h3>
+                        <p class="weapon-price">1 526,59€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/%E2%98%85%20Butterfly%20Knife%20%7C%20Tiger%20Tooth%20%28Minimal%20Wear%29" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+                
+                <div class="weapon-card">
+                    <img src="data:image/jpeg;base64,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" alt="Bayonet" class="weapon-img">
+                    <div class="weapon-info">
+                        <h3 class="weapon-name">Baioneta M9 (★ StatTrak™) | Degradê</h3>
+                        <p class="weapon-price">1 547,79€</p>
+                        <a href="https://steamcommunity.com/market/listings/730/%E2%98%85%20StatTrak%E2%84%A2%20M9%20Bayonet%20%7C%20Fade%20%28Factory%20New%29" class="buy-btn" target="_blank">Comprar na Steam</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#Sobre">Sobre</a>
+                <a href="#Contactos">Contactos</a>
+            </div>
+            <p class="copyright">© 2023 CS2 Skins. Todos os direitos reservados. Este site não é afiliado à Valve ou Steam.</p>
+        </div>
+    </footer>
+<section id="Sobre">
+<section id="Sobre" class="about-section">
+    <div class="container">
+        <h2 class="section-title">Sobre Nós</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <div class="author-info">
+                    <h3>👨‍💻 Sobre o Autor</h3>
+                    <p><strong>Heitor Mourão</strong> - Desenvolvedor Web & Entusiasta de CS2</p>
+                    <p class="author-description">
+                        Como desenvolvedor front-end apaixonado por games, decidi unir minhas duas paixões 
+                        criando este catálogo especializado em skins do Counter-Strike 2. Com experiência 
+                        em desenvolvimento web e conhecimento profundo do universo de CS2, busco oferecer 
+                        a melhor experiência para a comunidade de jogadores.
+                    </p>
+                </div>
+
+                <div class="purpose-info">
+                    <h3>🎯 Finalidade do Site</h3>
+                    <p>
+                        O <strong>CS2 Skins</strong> foi criado com o objetivo de ser a plataforma definitiva 
+                        para jogadores brasileiros encontrarem e adquirirem suas skins favoritas de forma 
+                        segura e organizada. Diferente de outros sites, focamos em:
+                    </p>
+                    <ul>
+                        <li>✅ Interface intuitiva e totalmente em português</li>
+                        <li>✅ Preços em Reais (R$) atualizados em tempo real</li>
+                        <li>✅ Catálogo organizado por categorias</li>
+                        <li>✅ Links diretos para o mercado oficial da Steam</li>
+                        <li>✅ Experiência mobile otimizada</li>
+                    </ul>
+                </div>
+
+                <div class="theme-info">
+                    <h3>🎮 Sobre o Tema</h3>
+                    <p>
+                        O mercado de skins do Counter-Strike 2 movimenta milhões de dólares anualmente 
+                        e representa uma parte fundamental da cultura do jogo. Cada skin não é apenas 
+                        uma aparência visual, mas uma expressão de estilo pessoal e conquistas dentro 
+                        da comunidade.
+                    </p>
+                    <p>
+                        Nosso site categoriza as skins mais populares do CS2, desde as clássicas 
+                        como a <em>AK-47 | Redline</em> até as raríssimas como a <em>AWP | Dragon Lore</em> 
+                        e facas cobiçadas como a <em>Karambit | Fade</em>.
+                    </p>
+                </div>
+
+                <div class="mission-info">
+                    <h3>🚀 Nossa Missão</h3>
+                    <p>
+                        Facilitar o acesso da comunidade brasileira às skins do CS2, proporcionando 
+                        uma experiência de compra segura através do mercado oficial da Steam, com 
+                        informações claras, preços transparentes e suporte especializado.
+                    </p>
+                </div>
+
+                <div class="values-info">
+                    <h3>💎 Nossos Valores</h3>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <h4>Transparência</h4>
+                            <p>Preços claros e links diretos para a Steam</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>Segurança</h4>
+                            <p>100% das transações pelo mercado oficial</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>Comunidade</h4>
+                            <p>Feito por jogadores para jogadores</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>Inovação</h4>
+                            <p>Interface moderna e experiência otimizada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-info">
+                    <h3>🛠 Tecnologia</h3>
+                    <p>
+                        Este site foi desenvolvido utilizando as mais modernas tecnologias web:
+                        <strong>HTML5, CSS3 e JavaScript</strong>, com design responsivo que se adapta 
+                        perfeitamente a qualquer dispositivo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</section>
+
+<section id="Contactos">
+         <div class="container">
+        <h2 class="section-title">Contatos</h2>
+        <div class="contact-content">
+            <div class="contact-grid">
+                <!-- Informações de Contato -->
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p>suporte@cs2skins.com.br</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>💬 Discord</h3>
+                        <p>discord.gg/cs2skinsbr</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📱 Redes Sociais</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link">Twitter</a>
+                            <a href="#" class="social-link">Instagram</a>
+                            <a href="#" class="social-link">YouTube</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Contato -->
+                <form class="contact-form" id="contactForm">
+                    <h3>Envie sua Mensagem</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Nome Completo *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Assunto *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Selecione um assunto</option>
+                            <option value="suporte">Suporte Técnico</option>
+                            <option value="vendas">Dúvidas sobre Vendas</option>
+                            <option value="sugestao">Sugestões</option>
+                            <option value="parceria">Parcerias</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Mensagem *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Descreva sua dúvida ou solicitação..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                    
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </div>   
+</section>
+
+</body>
+</html>
